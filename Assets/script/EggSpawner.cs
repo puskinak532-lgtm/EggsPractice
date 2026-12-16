@@ -5,6 +5,7 @@ public class EggSpawner : MonoBehaviour
     public GameObject rightEggPrefab;
     public float minSpawnTime = 1.5f;
     public float maxSpawnTime = 3f;
+    public float eggSpeed = 3f;
     private float timer;
     void Update()
     {
@@ -31,6 +32,7 @@ public class EggSpawner : MonoBehaviour
             prefab = rightEggPrefab;
             position = new Vector3(-9.5f, 3f, 0);
         }
-        Instantiate(prefab, position, Quaternion.identity);
+        GameObject newEgg = Instantiate(prefab, position, Quaternion.identity);
+        newEgg.GetComponent<Egg>().speed = eggSpeed;
     }
 }

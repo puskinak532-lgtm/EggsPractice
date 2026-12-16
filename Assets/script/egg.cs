@@ -1,10 +1,12 @@
 using UnityEngine;
+
 public class Egg : MonoBehaviour
 {
     public float speed = 3f;
     public float rotateSpeed = 500f;
     public bool leftLane = true;
-        void Update()
+
+    void Update()
     {
         if (leftLane == true)
         {
@@ -19,10 +21,12 @@ public class Egg : MonoBehaviour
 
         if (transform.position.y < -2)
         {
+            FindAnyObjectByType<GameManager>().LoseLife();
             Destroy(gameObject);
         }
     }
-        void OnTriggerEnter2D(Collider2D other)
+
+    void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.name == "Basket")
         {
